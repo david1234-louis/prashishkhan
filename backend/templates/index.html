@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prashiskshan - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Prashiskshan</div>
+        <h1>Internship Portal</h1>
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+    </header>
+    <div class="login-container">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <label for="role">Select Role:</label>
+            <select id="role" required>
+                <option value="">Choose...</option>
+                <option value="student">Student</option>
+                <option value="faculty">Faculty</option>
+                <option value="industry">Industry Partner</option>
+                <option value="admin">Admin</option>
+            </select>
+            <label for="username">Email:</label>
+            <input type="email" id="username" required>
+            <div class="error" id="emailError">Please enter a valid email (example: name@gmail.com).</div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" required>
+            <button type="submit">Login</button>
+        </form>
+        <div class="register-link">
+            <p>New user? <a href="register.html">Register here</a></p>
+            <p>Or <a href="verify-certificate.html">Verify Certificate</a></p> <!-- Added link to verification -->
+        </div>
+    </div>
+    <footer>
+        &copy; 2023 Prashiskshan. Empowering Students for NEP-Compliant Internships.
+    </footer>
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            themeToggle.textContent = isDark ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // Helper Function
+        function isValidEmail(email) {
+            const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|org|edu|net|gov|co|io|ac\.in)$/;
+            return regex.test(email);
+        }
+
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const role = document.getElementById('role').value;
+            const email = document.getElementById('username').value;
+            const emailError = document.getElementById('emailError');
+
+            emailError.style.display = 'none';
+            let isValid = true;
+
+            if (!isValidEmail(email)) {
+                emailError.style.display = 'block';
+                isValid = false;
+            }
+
+            if (!role || !email) {
+                alert('Please fill in all fields!');
+                isValid = false;
+            }
+
+            if (isValid) {
+                window.location.href = `${role}.html`;
+            }
+        });
+    </script>
+</body>
+</html>

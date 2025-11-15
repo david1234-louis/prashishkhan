@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prashiskshan - Industry Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">Prashiskshan</div>
+        <h1>Industry Dashboard</h1>
+        <div class="dropdown">
+            <button class="dropdown-btn">👤</button>
+            <div class="dropdown-content">
+                <a href="profile.html">Profile</a>
+                <button id="themeToggle">Toggle Dark Mode</button>
+                <button onclick="window.location.href='index.html'">Logout</button>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <h2>Welcome, Industry Partner!</h2>
+        <p>Post internships, collaborate with colleges, and engage with students.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Post Internships</h3>
+                <p>Create and share real-time internship openings.</p>
+                <button>Add Opportunity</button>
+            </div>
+            <div class="card">
+                <h3>Manage Applications</h3>
+                <p>Review and select intern applications.</p>
+                <button>View Applicants</button>
+            </div>
+            <div class="card">
+                <h3>Collaboration Tools</h3>
+                <p>Access dashboards for hybrid/remote internships.</p>
+                <button>API Dashboard</button>
+            </div>
+            <div class="card">
+                <h3>Events & Projects</h3>
+                <p>Host live projects and networking events.</p>
+                <button>Schedule Event</button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        &copy; 2023 Prashiskshan. Empowering Students for NEP-Compliant Internships.
+    </footer>
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = 'Toggle Light Mode';
+        }
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            themeToggle.textContent = isDark ? 'Toggle Light Mode' : 'Toggle Dark Mode';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+    </script>
+</body>
+</html>

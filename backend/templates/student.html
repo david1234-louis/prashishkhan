@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prashiskshan - Student Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">Prashiskshan</div>
+        <h1>Student Dashboard</h1>
+        <div class="dropdown">
+            <button class="dropdown-btn">👤</button>
+            <div class="dropdown-content">
+                <a href="profile.html">Profile</a>
+                <button id="themeToggle">Toggle Dark Mode</button>
+                <button onclick="window.location.href='index.html'">Logout</button>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <h2>Welcome, Student!</h2>
+        <p>Explore internships, track your progress, and build skills for NEP compliance.</p>
+        <div class="grid">
+            <div class="card">
+                <h3>Available Internships</h3>
+                <p>Browse and apply for industry internships.</p>
+                <button onclick="window.location.href='student-internships.html'">View Listings</button>
+            </div>
+            <div class="card">
+                <h3>My Applications</h3>
+                <p>Track your internship applications and status.</p>
+                <button onclick="window.location.href='student-applications.html'">View Status</button>
+            </div>
+            <div class="card">
+                <h3>Logbook & Reports</h3>
+                <p>Generate and submit NEP-compliant reports.</p>
+                <button onclick="window.location.href='student-logbook.html'">Access Logbook</button>
+            </div>
+            <div class="card">
+                <h3>Skill Readiness</h3>
+                <p>Access pre-internship training modules.</p>
+                <button onclick="window.location.href='student-skills.html'">Start Learning</button>
+            </div>
+            <div class="card">
+                <h3>Verify Certificate</h3>
+                <p>Check the authenticity of your internship certificate.</p>
+                <button onclick="window.location.href='verify-certificate.html'">Verify Now</button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        &copy; 2023 Prashiskshan. Empowering Students for NEP-Compliant Internships.
+    </footer>
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = 'Toggle Light Mode';
+        }
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            themeToggle.textContent = isDark ? 'Toggle Light Mode' : 'Toggle Dark Mode';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+    </script>
+</body>
+</html>
